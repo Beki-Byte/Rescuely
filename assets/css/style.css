@@ -277,7 +277,7 @@ input::placeholder { color: #6B7280; }
 .phone-feed { margin: 14px 12px 0; display: grid; gap: 8px; }
 .phone-feed div { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: #F1F4F8; color: var(--slate); font-size: .72rem; font-weight: 600; }
 .phone-feed b { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none; }
-.phone-feed span { margin-left: auto; color: #475569; font-weight: 500; }
+.phone-feed span { margin-left: auto; padding-left: 6px; white-space: nowrap; color: #475569; font-weight: 500; }
 
 /* ---------- Early access ---------- */
 .signup { display: grid; gap: 28px; }
