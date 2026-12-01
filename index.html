@@ -39,8 +39,8 @@
       </a>
       <nav aria-label="Main">
         <ul class="nav-list">
-          <li class="nav-hide-sm"><a href="#how">How it works</a></li>
           <li class="nav-hide-sm"><a href="#calculator">Calculator</a></li>
+          <li class="nav-hide-sm"><a href="#how">How it works</a></li>
           <li class="nav-hide-sm"><a href="#faq">FAQ</a></li>
           <li><a class="btn btn-small" href="#early-access">Get early access</a></li>
         </ul>
@@ -49,272 +49,314 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy fade-in">
-          <p class="eyebrow">Early access · For SaaS &amp; membership businesses on Stripe</p>
-          <h1 id="hero-title">Stop losing revenue to failed payments.</h1>
-          <p class="lead">Rescuely connects to your Stripe account, catches failed and expiring card payments, and sends your customers a personal reminder with a one-click link to update their card.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#early-access">Get early access</a>
-            <a class="btn btn-ghost" href="#how">See how it works</a>
-          </div>
-          <p class="hand hand-hero">They didn't mean to leave.</p>
-        </div>
+    <!-- The page reads as the event log of one failed invoice.
+         Navy = money slipping away unseen. Light = the card is fixed. -->
+    <div class="log log-dark">
 
-        <div class="phone-wrap fade-in" role="img" aria-label="Phone mockup of the Rescuely app showing a notification: Payment recovered, plus 149 dollars, Pro plan, card updated by customer.">
-          <div class="phone" aria-hidden="true">
-            <div class="phone-notch"></div>
-            <div class="phone-status"><span>9:41</span><span class="phone-icons"><i></i><i></i><i></i></span></div>
-            <div class="phone-top">
-              <svg class="phone-logo" viewBox="0 0 48 48" focusable="false">
-                <path d="M24 4 41 10v12.5C41 33.4 33.6 41 24 44 14.4 41 7 33.4 7 22.5V10Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
-                <path d="m15.5 24 6 6 11.5-12.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>rescuely</span>
-            </div>
-            <div class="phone-card">
-              <div class="phone-check">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- 1. HERO -->
+      <section class="entry entry-hero" id="top" aria-labelledby="hero-title">
+        <div class="container entry-grid">
+          <p class="entry-label"><code>invoice.payment_failed</code></p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body hero-body">
+            <h1 id="hero-title" class="fade-in">Stop losing revenue to failed payments.</h1>
+            <div class="hero-row">
+              <div class="hero-text fade-in">
+                <p class="lead">When a subscriber's card is declined, Rescuely sends them a message that sounds like you, with a link that fixes the card in one tap. It runs on your Stripe account.</p>
+                <div class="hero-ctas">
+                  <a class="btn btn-primary" href="#early-access">Get early access</a>
+                  <a class="btn btn-ghost-light" href="#calculator">Work out what it costs you</a>
+                </div>
               </div>
-              <p class="phone-title">Payment recovered!</p>
-              <p class="phone-amount">+$149</p>
-              <p class="phone-meta">Pro plan · card updated by customer</p>
-              <div class="phone-btn">View details</div>
-            </div>
-            <div class="phone-feed">
-              <div><b></b>Card updated<span>just now</span></div>
-              <div><b></b>Reminder email opened<span>2 min</span></div>
+              <figure class="invoice fade-in" aria-label="Example invoice: Pro plan, 149 dollars, Visa ending 4242, card declined, status past due.">
+                <figcaption class="invoice-cap">Example invoice</figcaption>
+                <dl>
+                  <div><dt>Pro plan, monthly</dt><dd>$149.00</dd></div>
+                  <div><dt>Visa ending 4242</dt><dd><code>card_declined</code></dd></div>
+                  <div><dt>Status</dt><dd><span class="pill pill-lost">past_due</span></dd></div>
+                </dl>
+                <p class="note note-dark"><span class="hand">They still think they're subscribed.</span></p>
+              </figure>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 2. PROBLEM -->
-    <section class="section" aria-labelledby="problem-title">
-      <div class="container">
-        <div class="panel panel-dark fade-in">
-          <p class="eyebrow eyebrow-light">The problem</p>
-          <h2 id="problem-title">Failed cards quietly cancel your paying customers.</h2>
-          <p class="panel-lead">Not every cancellation is a decision. A card expires, a bank flags a renewal, a limit is reached – and a customer who wanted to stay drops off without noticing. Generic “your payment failed” emails are easy to miss, and once retries run out, the subscription is gone.</p>
-          <ul class="problem-grid" role="list">
-            <li class="problem-item">
-              <span class="icon-badge icon-badge-dark" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M7 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </span>
-              <h3>Expired cards</h3>
-              <p>Cards on file expire or get replaced, and nobody updates the subscription.</p>
-            </li>
-            <li class="problem-item">
-              <span class="icon-badge icon-badge-dark" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </span>
-              <h3>Bank declines</h3>
-              <p>Insufficient funds, fraud checks or limits block renewals that would otherwise go through.</p>
-            </li>
-            <li class="problem-item">
-              <span class="icon-badge icon-badge-dark" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m16 15 4 4m0-4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </span>
-              <h3>Silent cancellations</h3>
-              <p>The customer never sees the warning, and you lose recurring revenue you already earned.</p>
-            </li>
-          </ul>
+      <!-- 2. PROBLEM -->
+      <section class="entry" aria-labelledby="problem-title">
+        <div class="container entry-grid">
+          <p class="entry-label"><code>customer.<wbr>subscription.<wbr>deleted</code></p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body problem-body">
+            <div class="fade-in">
+              <h2 id="problem-title">Then the subscription quietly ends.</h2>
+              <p>Stripe retries the card a few times and can send a standard failed-payment email. Many customers never open it. It looks like every other billing notice, and the card that failed is often one they replaced months ago.</p>
+              <p>When the retries run out, the subscription is cancelled. No exit survey, no complaint. A customer who meant to stay simply drops out of your MRR.</p>
+            </div>
+            <div class="invoice invoice-ended fade-in" aria-label="The same example invoice, now with status canceled.">
+              <p class="invoice-cap">Same invoice, a few weeks later</p>
+              <dl>
+                <div><dt>Pro plan, monthly</dt><dd><s>$149.00</s></dd></div>
+                <div><dt>Status</dt><dd><span class="pill pill-lost">canceled</span></dd></div>
+              </dl>
+              <p class="note note-dark"><span class="hand">Nobody pressed cancel.</span></p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3. HOW IT WORKS -->
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-head fade-in">
-          <p class="eyebrow">How it works</p>
-          <h2 id="how-title">Three steps from failed charge to recovered revenue.</h2>
+      <!-- 3. CALCULATOR -->
+      <section class="entry" id="calculator" aria-labelledby="calc-title">
+        <div class="container entry-grid">
+          <p class="entry-label">your numbers</p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body">
+            <h2 id="calc-title" class="fade-in">What failed payments cost you each month</h2>
+            <p class="fade-in">Put in your own figures. The two rates start at 5% and 40% only so the fields aren't empty.</p>
+
+            <div class="calc fade-in">
+              <form class="calc-form" id="calc-form" novalidate>
+                <div class="field">
+                  <label for="mrr">Monthly recurring revenue (USD)</label>
+                  <div class="input-affix">
+                    <span class="affix" aria-hidden="true">$</span>
+                    <input id="mrr" name="mrr" type="number" inputmode="decimal" min="0" step="any" value="10000" aria-describedby="mrr-hint calc-error" required>
+                  </div>
+                  <p class="hint" id="mrr-hint">Your total MRR in US dollars.</p>
+                </div>
+                <div class="field">
+                  <label for="fail-rate">Failed payment rate (%)</label>
+                  <div class="input-affix input-affix-end">
+                    <input id="fail-rate" name="fail-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" aria-describedby="fail-hint calc-error" required>
+                    <span class="affix" aria-hidden="true">%</span>
+                  </div>
+                  <p class="hint" id="fail-hint">Share of monthly revenue from charges that fail.</p>
+                </div>
+                <div class="field">
+                  <label for="recovery-rate">Expected recovery rate (%)</label>
+                  <div class="input-affix input-affix-end">
+                    <input id="recovery-rate" name="recovery-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" aria-describedby="rec-hint calc-error" required>
+                    <span class="affix" aria-hidden="true">%</span>
+                  </div>
+                  <p class="hint" id="rec-hint">Share of failed revenue you expect to win back.</p>
+                </div>
+                <p class="form-error" id="calc-error" role="alert"></p>
+              </form>
+
+              <div class="calc-results" aria-live="polite" aria-atomic="true">
+                <p class="calc-label-top">Estimate based on your inputs</p>
+                <dl>
+                  <div class="result result-lost">
+                    <dt>Monthly revenue at risk</dt>
+                    <dd id="out-risk">$500</dd>
+                  </div>
+                  <div class="result result-won">
+                    <dt>Estimated monthly recovery</dt>
+                    <dd id="out-recovered">$200</dd>
+                  </div>
+                </dl>
+                <p class="calc-note">MRR × failed rate gives the amount at risk; × recovery rate gives the estimate. It is arithmetic on your inputs, not a forecast.</p>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- 4. HOW IT WORKS + FEATURES, part 1 (still navy: money not back yet) -->
+      <section class="entry entry-steps" id="how" aria-labelledby="how-title">
+        <div class="container entry-grid">
+          <p class="entry-label">how Rescuely steps in</p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body">
+            <h2 id="how-title" class="fade-in">From declined card to paid invoice</h2>
+          </div>
+        </div>
+
         <ol class="steps" role="list">
-          <li class="step card fade-in">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Connect Stripe</h3>
-            <p>Link your Stripe account securely. No code changes to your product.</p>
+          <li class="container entry-grid step fade-in">
+            <p class="entry-label"><span class="step-no">1</span> connect</p>
+            <span class="entry-dot" aria-hidden="true"></span>
+            <div class="entry-body">
+              <h3>Connect Stripe</h3>
+              <p>Link your Stripe account in a few clicks. Nothing changes in your product's code.</p>
+            </div>
           </li>
-          <li class="step card fade-in">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>We detect failed payments</h3>
-            <p>Rescuely watches for failed charges and cards about to expire, and starts a recovery sequence.</p>
-          </li>
-          <li class="step card fade-in">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Customers update their card in 1 click</h3>
-            <p>A personal email or SMS links straight to a secure card update page. No login, no hunting through settings.</p>
+
+          <li class="container entry-grid step fade-in">
+            <p class="entry-label"><span class="step-no">2</span> detect</p>
+            <span class="entry-dot" aria-hidden="true"></span>
+            <div class="entry-body">
+              <h3>We detect failed payments</h3>
+              <p>Rescuely sees a failed charge as it happens, and spots cards that are about to expire before they fail.</p>
+
+              <div class="feature-pair">
+                <div class="feature">
+                  <h4><svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Personalized emails</h4>
+                  <p>Written in your voice, with the customer's name, plan and amount. It reads like a note from the founder, not a system alert.</p>
+                  <div class="mock-email" aria-label="Example email preview">
+                    <p class="mock-from">From: Sam at YourApp</p>
+                    <p>Hi Maya, your card ending 4242 didn't go through for Pro ($149). Here's a link to swap it, takes a few seconds.</p>
+                  </div>
+                </div>
+                <div class="feature">
+                  <h4><svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>SMS reminders</h4>
+                  <p>If the email goes unread, a short text follows. It lands on the lock screen, next to messages they actually read.</p>
+                  <div class="mock-sms" aria-label="Example SMS preview">
+                    <p>YourApp: your Pro plan payment didn't go through. Update your card here: <span class="mock-link">link</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </li>
         </ol>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- 4. CALCULATOR -->
-    <section class="section section-tint" id="calculator" aria-labelledby="calc-title">
-      <div class="container">
-        <div class="section-head fade-in">
-          <p class="eyebrow">Revenue-loss calculator</p>
-          <h2 id="calc-title">How much revenue is at risk each month?</h2>
-          <p>Enter your own numbers. The defaults are only a starting point – change them to match your business.</p>
-        </div>
-
-        <div class="calc card fade-in">
-          <form class="calc-form" id="calc-form" novalidate>
-            <div class="field">
-              <label for="mrr">Monthly recurring revenue (USD)</label>
-              <div class="input-affix">
-                <span class="affix" aria-hidden="true">$</span>
-                <input id="mrr" name="mrr" type="number" inputmode="decimal" min="0" step="any" value="10000" aria-describedby="mrr-hint calc-error" required>
-              </div>
-              <p class="hint" id="mrr-hint">Your total MRR in US dollars.</p>
-            </div>
-            <div class="field">
-              <label for="fail-rate">Failed payment rate (%)</label>
-              <div class="input-affix input-affix-end">
-                <input id="fail-rate" name="fail-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" aria-describedby="fail-hint calc-error" required>
-                <span class="affix" aria-hidden="true">%</span>
-              </div>
-              <p class="hint" id="fail-hint">Share of monthly revenue from charges that fail.</p>
-            </div>
-            <div class="field">
-              <label for="recovery-rate">Expected recovery rate (%)</label>
-              <div class="input-affix input-affix-end">
-                <input id="recovery-rate" name="recovery-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" aria-describedby="rec-hint calc-error" required>
-                <span class="affix" aria-hidden="true">%</span>
-              </div>
-              <p class="hint" id="rec-hint">Share of failed revenue you expect to win back.</p>
-            </div>
-            <p class="form-error" id="calc-error" role="alert"></p>
-          </form>
-
-          <div class="calc-results" aria-live="polite" aria-atomic="true">
-            <p class="calc-label-top">Estimate based on your inputs</p>
-            <dl>
-              <div class="result">
-                <dt>Monthly revenue at risk</dt>
-                <dd id="out-risk">$500</dd>
-              </div>
-              <div class="result result-accent">
-                <dt>Estimated monthly recovery</dt>
-                <dd id="out-recovered">$200</dd>
-              </div>
-            </dl>
-            <p class="calc-note">This is a simple calculation (MRR × failed rate × recovery rate), not a promise of results. Real outcomes depend on your customers, pricing and payment mix.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FEATURES -->
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head fade-in">
-          <p class="eyebrow">Features</p>
-          <h2 id="features-title">Everything you need to win back failed payments.</h2>
-        </div>
-        <ul class="features" role="list">
-          <li class="feature card fade-in">
-            <span class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            </span>
-            <h3>Personalized emails</h3>
-            <p>Friendly messages in your brand voice, with the customer's name, plan and amount – not a generic system notice.</p>
-          </li>
-          <li class="feature card fade-in">
-            <span class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
-            <h3>SMS reminders</h3>
-            <p>A short text when an email goes unopened, so the reminder reaches customers where they actually look.</p>
-          </li>
-          <li class="feature card fade-in">
-            <span class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M9 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v3.5A6.5 6.5 0 0 1 11.5 21h-.3a5.5 5.5 0 0 1-4.4-2.2L4.4 15.6a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <h3>1-click card update</h3>
-            <p>Each message carries a secure link to update the card instantly – no password, no account login.</p>
-          </li>
-          <li class="feature card fade-in">
-            <span class="icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m7.5 15 4-4.5 3 3L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <h3>Recovery dashboard</h3>
-            <p>See which payments failed, which reminders went out and how much revenue came back.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 6. EARLY ACCESS -->
-    <section class="section" id="early-access" aria-labelledby="ea-title">
-      <div class="container">
-        <div class="panel panel-dark signup fade-in">
-          <div class="signup-copy">
-            <p class="eyebrow eyebrow-light">Early access</p>
-            <h2 id="ea-title">Be among the first founders to try Rescuely.</h2>
-            <p>We're building Rescuely with a small group of SaaS and membership founders. Leave your email and we'll reach out when your spot opens up.</p>
-            <p class="hand hand-light">Built with founders, for founders.</p>
-          </div>
-
-          <div class="signup-forms">
-            <form class="signup-form" action="FORMSPREE_ENDPOINT_HERE" method="POST" novalidate data-ajax-form>
-              <input type="hidden" name="_subject" value="New Rescuely early-access signup">
-              <input type="hidden" name="source" value="rescuely-landing">
-              <div class="hp" aria-hidden="true">
-                <label for="ea-website">Leave this field empty</label>
-                <input id="ea-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="field">
-                <label for="ea-email">Work email</label>
-                <input id="ea-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="ea-email-error ea-privacy">
-                <p class="field-error" id="ea-email-error"></p>
-              </div>
-              <button class="btn btn-primary btn-block" type="submit">Get early access</button>
-              <p class="form-fine" id="ea-privacy">We only use your email to contact you about Rescuely. Unsubscribe anytime. See our <a href="privacy.html">Privacy Policy</a>.</p>
-              <div class="form-status" role="status" aria-live="polite"></div>
-            </form>
-
-            <div class="founding">
-              <h3>Want to lock in a founding-member price?</h3>
-              <p>Optional. You'll see the exact price and terms on the secure Stripe checkout page before you pay anything.</p>
-              <a class="btn btn-outline-light btn-block" href="STRIPE_PAYMENT_LINK_HERE" rel="noopener">Reserve founding-member price</a>
+    <!-- The turn: from here the card is fixed and the page goes light. -->
+    <div class="log log-light">
+      <section class="entry entry-turn" aria-labelledby="step3-title">
+        <div class="container entry-grid step fade-in">
+          <p class="entry-label"><span class="step-no">3</span> fix</p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body">
+            <h3 id="step3-title">Customers update their card in 1 click</h3>
+            <div class="feature">
+              <h4><svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v3.5A6.5 6.5 0 0 1 11.5 21h-.3a5.5 5.5 0 0 1-4.4-2.2L4.4 15.6a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>1-click card update</h4>
+              <p>The link opens a secure card form already tied to their subscription. No password, no digging through account settings.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 7. FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="container container-narrow">
-        <div class="section-head fade-in">
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-title">Questions founders ask us.</h2>
+      <section class="entry entry-paid" aria-labelledby="paid-title">
+        <div class="container entry-grid">
+          <p class="entry-label"><code>invoice.paid</code></p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body paid-body">
+            <div class="paid-text fade-in">
+              <h2 id="paid-title">The same customer, still paying.</h2>
+              <div class="invoice invoice-light" aria-label="The example invoice, now with status paid.">
+                <p class="invoice-cap">Example invoice</p>
+                <dl>
+                  <div><dt>Pro plan, monthly</dt><dd>$149.00</dd></div>
+                  <div><dt>Status</dt><dd><span class="pill pill-won">paid</span></dd></div>
+                </dl>
+              </div>
+
+              <div class="feature">
+                <h3 class="h4"><svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m7.5 15 4-4.5 3 3L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Recovery dashboard</h3>
+                <p>See which failed payments are still open and which have been paid again.</p>
+                <table class="mock-table">
+                  <caption class="visually-hidden">Example dashboard rows</caption>
+                  <thead><tr><th scope="col">Plan</th><th scope="col">Amount</th><th scope="col">State</th></tr></thead>
+                  <tbody>
+                    <tr><td>Pro</td><td>$149</td><td><span class="pill pill-won">paid again</span></td></tr>
+                    <tr><td>Team</td><td>$490</td><td><span class="pill pill-wait">SMS sent</span></td></tr>
+                    <tr><td>Starter</td><td>$29</td><td><span class="pill pill-wait">email sent</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="phone-wrap fade-in" role="img" aria-label="Phone mockup of the Rescuely app showing a notification: Payment recovered, plus 149 dollars, Pro plan, card updated by customer.">
+              <div class="phone" aria-hidden="true">
+                <div class="phone-notch"></div>
+                <div class="phone-status"><span>9:41</span><span class="phone-icons"><i></i><i></i><i></i></span></div>
+                <div class="phone-top">
+                  <svg class="phone-logo" viewBox="0 0 48 48" focusable="false">
+                    <path d="M24 4 41 10v12.5C41 33.4 33.6 41 24 44 14.4 41 7 33.4 7 22.5V10Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="m15.5 24 6 6 11.5-12.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>rescuely</span>
+                </div>
+                <div class="phone-card">
+                  <div class="phone-check">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <p class="phone-title">Payment recovered!</p>
+                  <p class="phone-amount">+$149</p>
+                  <p class="phone-meta">Pro plan · card updated by customer</p>
+                  <div class="phone-btn">View details</div>
+                </div>
+                <div class="phone-feed">
+                  <div><b></b>Card updated<span>just now</span></div>
+                  <div><b></b>SMS opened<span>earlier</span></div>
+                </div>
+              </div>
+              <p class="note note-light"><span class="hand">This is the line you want in the log.</span></p>
+            </div>
+          </div>
         </div>
-        <div class="faq fade-in">
-          <details>
-            <summary>Does Stripe already do this?</summary>
-            <p>Partly. Stripe offers automatic retries (Smart Retries) and basic failed-payment and expiring-card emails. Rescuely builds on top of that: personalized, on-brand messages, SMS reminders, in-app reminder options and a 1-click card update link, plus a dashboard that shows what was recovered. If Stripe's built-in tools already work well for you, great – Rescuely is for founders who want more control and more recovered revenue.</p>
-          </details>
-          <details>
-            <summary>Is Rescuely available today?</summary>
-            <p>Not yet. We're in early access and building with a small group of founders. Join the list and we'll contact you as soon as we can onboard you.</p>
-          </details>
-          <details>
-            <summary>Do I need to write any code?</summary>
-            <p>No. Rescuely is designed to connect directly to your Stripe account. Optional in-app reminders may need a small snippet in your product, but email and SMS recovery work without it.</p>
-          </details>
-          <details>
-            <summary>What will it cost?</summary>
-            <p>Final pricing will be announced before launch. Founding members can reserve a special price now; the exact amount and terms are shown on the Stripe checkout page before you pay. Joining the early-access list is free.</p>
-          </details>
+      </section>
+
+      <!-- 6. EARLY ACCESS -->
+      <section class="entry" id="early-access" aria-labelledby="ea-title">
+        <div class="container entry-grid">
+          <p class="entry-label">early access</p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body signup">
+            <div class="signup-copy fade-in">
+              <h2 id="ea-title">Rescuely isn't live yet.</h2>
+              <p>We're building it with a small group of SaaS and membership founders. Leave your work email and we'll write to you when there's a spot.</p>
+            </div>
+
+            <div class="signup-forms fade-in">
+              <form class="signup-form" action="FORMSPREE_ENDPOINT_HERE" method="POST" novalidate data-ajax-form>
+                <input type="hidden" name="_subject" value="New Rescuely early-access signup">
+                <input type="hidden" name="source" value="rescuely-landing">
+                <div class="hp" aria-hidden="true">
+                  <label for="ea-website">Leave this field empty</label>
+                  <input id="ea-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="ea-email">Work email</label>
+                  <input id="ea-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="ea-email-error ea-privacy">
+                  <p class="field-error" id="ea-email-error"></p>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Get early access</button>
+                <p class="form-fine" id="ea-privacy">We only use your email to contact you about Rescuely. See our <a href="privacy.html">Privacy Policy</a>.</p>
+                <div class="form-status" role="status" aria-live="polite"></div>
+              </form>
+
+              <div class="founding">
+                <h3>Founding-member price</h3>
+                <p>If you'd like to commit now, you can reserve it. Stripe shows the exact amount and terms before you pay.</p>
+                <a class="btn btn-navy btn-block" href="STRIPE_PAYMENT_LINK_HERE" rel="noopener">Reserve founding-member price</a>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section class="entry entry-last" id="faq" aria-labelledby="faq-title">
+        <div class="container entry-grid">
+          <p class="entry-label">questions</p>
+          <span class="entry-dot" aria-hidden="true"></span>
+          <div class="entry-body">
+            <h2 id="faq-title" class="fade-in">What founders ask before signing up</h2>
+            <div class="faq fade-in">
+              <details>
+                <summary>Does Stripe already do this?</summary>
+                <p>Partly. Stripe has automatic retries (Smart Retries) and basic emails for failed payments and expiring cards. Rescuely adds messages written in your voice, SMS reminders, in-app reminder options and a 1-click card update link, plus a view of what was recovered. If Stripe's built-in tools already work well for you, you may not need more.</p>
+              </details>
+              <details>
+                <summary>Can I use it today?</summary>
+                <p>Not yet. We're in early access and onboarding a small group of founders first. Join the list and we'll contact you when we can set you up.</p>
+              </details>
+              <details>
+                <summary>Do I need to write code?</summary>
+                <p>No. Email and SMS recovery run off your Stripe account. Optional in-app reminders may need a small snippet in your product.</p>
+              </details>
+              <details>
+                <summary>What will it cost?</summary>
+                <p>Pricing will be announced before launch. Joining the early-access list is free. The founding-member price, if you reserve it, is shown on the Stripe checkout page before you pay.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
