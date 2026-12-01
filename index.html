@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <title>Rescuely – Recover failed Stripe payments automatically</title>
   <meta name="description" content="Rescuely connects to Stripe, detects failed and expiring card payments, and sends personalized email and SMS reminders with a 1-click card update link. Join early access.">
   <meta name="theme-color" content="#0B1F44">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="SITE_URL_HERE/">
+  <link rel="canonical" href="https://beki-byte.github.io/Rescuely/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rescuely">
   <meta property="og:title" content="Rescuely – Stop losing revenue to failed payments">
   <meta property="og:description" content="Personalized recovery emails and SMS with a 1-click card update link for SaaS and membership businesses on Stripe.">
-  <meta property="og:url" content="SITE_URL_HERE/">
-  <meta property="og:image" content="SITE_URL_HERE/og-image.png">
+  <meta property="og:url" content="https://beki-byte.github.io/Rescuely/">
+  <meta property="og:image" content="https://beki-byte.github.io/Rescuely/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Rescuely logo with the headline: Stop losing revenue to failed payments">
@@ -71,9 +72,9 @@
               <figure class="invoice fade-in" aria-label="Example invoice: Pro plan, 149 dollars, Visa ending 4242, card declined, status past due.">
                 <figcaption class="invoice-cap">Example invoice</figcaption>
                 <dl>
-                  <div><dt>Pro plan, monthly</dt><dd>$149.00</dd></div>
-                  <div><dt>Visa ending 4242</dt><dd><code>card_declined</code></dd></div>
-                  <div><dt>Status</dt><dd><span class="pill pill-lost">past_due</span></dd></div>
+                  <div><dt>Pro plan, monthly</dt> <dd>$149.00</dd></div>
+                  <div><dt>Visa ending 4242</dt> <dd><code>card_declined</code></dd></div>
+                  <div><dt>Status</dt> <dd><span class="pill pill-lost">past_due</span></dd></div>
                 </dl>
                 <p class="note note-dark"><span class="hand">They still think they're subscribed.</span></p>
               </figure>
@@ -96,8 +97,8 @@
             <div class="invoice invoice-ended fade-in" aria-label="The same example invoice, now with status canceled.">
               <p class="invoice-cap">Same invoice, a few weeks later</p>
               <dl>
-                <div><dt>Pro plan, monthly</dt><dd><s>$149.00</s></dd></div>
-                <div><dt>Status</dt><dd><span class="pill pill-lost">canceled</span></dd></div>
+                <div><dt>Pro plan, monthly</dt> <dd><s>$149.00</s></dd></div>
+                <div><dt>Status</dt> <dd><span class="pill pill-lost">canceled</span></dd></div>
               </dl>
               <p class="note note-dark"><span class="hand">Nobody pressed cancel.</span></p>
             </div>
@@ -120,14 +121,14 @@
                   <label for="mrr">Monthly recurring revenue (USD)</label>
                   <div class="input-affix">
                     <span class="affix" aria-hidden="true">$</span>
-                    <input id="mrr" name="mrr" type="number" inputmode="decimal" min="0" step="any" value="10000" aria-describedby="mrr-hint calc-error" required>
+                    <input id="mrr" name="mrr" type="number" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off" aria-describedby="mrr-hint calc-error" required>
                   </div>
-                  <p class="hint" id="mrr-hint">Your total MRR in US dollars.</p>
+                  <p class="hint" id="mrr-hint">Prefilled with $10,000 as an example. Replace it with your own MRR in US dollars.</p>
                 </div>
                 <div class="field">
                   <label for="fail-rate">Failed payment rate (%)</label>
                   <div class="input-affix input-affix-end">
-                    <input id="fail-rate" name="fail-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" aria-describedby="fail-hint calc-error" required>
+                    <input id="fail-rate" name="fail-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" autocomplete="off" aria-describedby="fail-hint calc-error" required>
                     <span class="affix" aria-hidden="true">%</span>
                   </div>
                   <p class="hint" id="fail-hint">Share of monthly revenue from charges that fail.</p>
@@ -135,7 +136,7 @@
                 <div class="field">
                   <label for="recovery-rate">Expected recovery rate (%)</label>
                   <div class="input-affix input-affix-end">
-                    <input id="recovery-rate" name="recovery-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" aria-describedby="rec-hint calc-error" required>
+                    <input id="recovery-rate" name="recovery-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" autocomplete="off" aria-describedby="rec-hint calc-error" required>
                     <span class="affix" aria-hidden="true">%</span>
                   </div>
                   <p class="hint" id="rec-hint">Share of failed revenue you expect to win back.</p>
@@ -238,8 +239,8 @@
               <div class="invoice invoice-light" aria-label="The example invoice, now with status paid.">
                 <p class="invoice-cap">Example invoice</p>
                 <dl>
-                  <div><dt>Pro plan, monthly</dt><dd>$149.00</dd></div>
-                  <div><dt>Status</dt><dd><span class="pill pill-won">paid</span></dd></div>
+                  <div><dt>Pro plan, monthly</dt> <dd>$149.00</dd></div>
+                  <div><dt>Status</dt> <dd><span class="pill pill-won">paid</span></dd></div>
                 </dl>
               </div>
 
@@ -248,11 +249,11 @@
                 <p>See which failed payments are still open and which have been paid again.</p>
                 <table class="mock-table">
                   <caption class="visually-hidden">Example dashboard rows</caption>
-                  <thead><tr><th scope="col">Plan</th><th scope="col">Amount</th><th scope="col">State</th></tr></thead>
+                  <thead><tr><th scope="col">Plan</th> <th scope="col">Amount</th> <th scope="col">State</th></tr></thead>
                   <tbody>
-                    <tr><td>Pro</td><td>$149</td><td><span class="pill pill-won">paid again</span></td></tr>
-                    <tr><td>Team</td><td>$490</td><td><span class="pill pill-wait">SMS sent</span></td></tr>
-                    <tr><td>Starter</td><td>$29</td><td><span class="pill pill-wait">email sent</span></td></tr>
+                    <tr><td>Pro</td> <td>$149</td> <td><span class="pill pill-won">paid again</span></td></tr>
+                    <tr><td>Team</td> <td>$490</td> <td><span class="pill pill-wait">SMS sent</span></td></tr>
+                    <tr><td>Starter</td> <td>$29</td> <td><span class="pill pill-wait">email sent</span></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -279,8 +280,8 @@
                   <div class="phone-btn">View details</div>
                 </div>
                 <div class="phone-feed">
-                  <div><b></b>Card updated<span>just now</span></div>
-                  <div><b></b>SMS opened<span>earlier</span></div>
+                  <div><b></b>Card updated <span>just now</span></div>
+                  <div><b></b>SMS opened <span>earlier</span></div>
                 </div>
               </div>
               <p class="note note-light"><span class="hand">This is the line you want in the log.</span></p>
@@ -310,7 +311,7 @@
                 </div>
                 <div class="field">
                   <label for="ea-email">Work email</label>
-                  <input id="ea-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="ea-email-error ea-privacy">
+                  <input id="ea-email" type="email" name="email" maxlength="254" autocomplete="email" spellcheck="false" placeholder="you@company.com" required aria-describedby="ea-email-error ea-privacy">
                   <p class="field-error" id="ea-email-error"></p>
                 </div>
                 <button class="btn btn-primary btn-block" type="submit">Get early access</button>
@@ -319,9 +320,9 @@
               </form>
 
               <div class="founding">
-                <h3>Founding-member price</h3>
-                <p>If you'd like to commit now, you can reserve it. Stripe shows the exact amount and terms before you pay.</p>
-                <a class="btn btn-navy btn-block" href="STRIPE_PAYMENT_LINK_HERE" rel="noopener">Reserve founding-member price</a>
+                <h3>Founding-member price: $29/month</h3>
+                <p>Reserve it now and pay $29 per month for your first 12 months. After that, the regular price applies, planned from $49 per month. Stripe shows the amount and terms before you pay.</p>
+                <a class="btn btn-navy btn-block" href="STRIPE_PAYMENT_LINK_HERE" rel="noopener noreferrer">Reserve founding-member price</a>
               </div>
             </div>
           </div>
@@ -350,7 +351,7 @@
               </details>
               <details>
                 <summary>What will it cost?</summary>
-                <p>Pricing will be announced before launch. Joining the early-access list is free. The founding-member price, if you reserve it, is shown on the Stripe checkout page before you pay.</p>
+                <p>Founding members pay $29 per month for their first 12 months. After that, the regular price applies, planned from $49 per month. Joining the early-access list is free; you only pay if you reserve the founding-member price.</p>
               </details>
             </div>
           </div>

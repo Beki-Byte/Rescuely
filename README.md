@@ -8,7 +8,6 @@ Static one-page site (HTML, CSS, vanilla JS). No build step, no cookies, no trac
 |---|---|---|
 | `FORMSPREE_ENDPOINT_HERE` | `index.html` (form `action`) | Your full Formspree URL, e.g. `https://formspree.io/f/abcdwxyz` |
 | `STRIPE_PAYMENT_LINK_HERE` | `index.html` (early-access section) | Your Stripe Payment Link URL |
-| `SITE_URL_HERE` | `index.html` (canonical + Open Graph tags) | Your live URL without trailing slash |
 | `[NAME]`, `[ADDRESS]`, `[EMAIL]` | `impressum.html`, `privacy.html` | Your legal details |
 | `[DATE]` | `privacy.html` | Date of the policy |
 
